@@ -1,0 +1,8 @@
+{
+  "name": "Dr. Pai’s Dental Clinic - Premium Dental Care",
+  "description": "A high-end, modern dental clinic website for Dr. Pai’s Dental Clinic in Thane West, featuring service showcases, appointment booking, and an AI dental advisor.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone"
+  ]
+}
