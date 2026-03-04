@@ -16,6 +16,7 @@ import {
   Zap
 } from 'lucide-react';
 import { SERVICES, TESTIMONIALS, FAQS, GALLERY, ICON_MAP } from './constants';
+import docImg from './images/doc.jpg';
 
 const App: React.FC = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -147,7 +148,7 @@ const App: React.FC = () => {
             <div className="space-y-6">
               <h2 className="text-4xl font-serif text-slate-900">Expert Care with a Personal Touch</h2>
               <p className="text-lg text-slate-600 leading-relaxed">
-                At Dr. Pai’s Dental Clinic, we believe that dental visits shouldn’t be stressful. Led by Dr. Vasudha Pai, our mission is to deliver gentle, modern dental care using the latest technology while maintaining a family-focused approach.
+                At Dr. Pai’s Dental Clinic, we believe that dental visits shouldn’t be stressful. Led by Dr. Rekha Rai, our mission is to deliver gentle, modern dental care using the latest technology while maintaining a family-focused approach.
               </p>
               <div className="grid grid-cols-2 gap-6 pt-4">
                 <div className="space-y-2">
@@ -198,14 +199,14 @@ const App: React.FC = () => {
             <div className="absolute top-0 right-0 w-64 h-64 bg-cyan-500/10 filter blur-[80px]"></div>
             <div className="lg:w-1/3 relative">
               <div className="aspect-[3/4] rounded-3xl overflow-hidden border-4 border-white/10">
-                <img src="https://unsplash.com/photos/medical-professional-bringing-her-hands-together-on-a-notebook-and-staring-ahead-of-herself-jnodpAk8H7c" alt="Dr. Vasudha Pai Portrait" className="w-full h-full object-cover" />
+                <img src={docImg} alt="Dr. Rekha Rai Portrait" className="w-full h-full object-cover" />
               </div>
             </div>
             <div className="lg:w-2/3 space-y-6">
-              <h2 className="text-3xl md:text-5xl font-serif">Meet Dr. Vasudha Pai</h2>
+              <h2 className="text-3xl md:text-5xl font-serif">Meet Dr. Rekha Rai</h2>
               <p className="text-cyan-400 font-bold text-xl">B.D.S., M.D.S. (Senior Dental Consultant)</p>
               <p className="text-slate-300 text-lg leading-relaxed">
-                With over 20 years of clinical excellence, Dr. Vasudha Pai has built a reputation as one of Thane’s most trusted dentists. Her philosophy centers on "patient-first" care, ensuring that every individual who walks through our doors feels heard, comfortable, and cared for.
+                With over 20 years of clinical excellence, Dr. Rekha Rai has built a reputation as one of Thane’s most trusted dentists. Her philosophy centers on "patient-first" care, ensuring that every individual who walks through our doors feels heard, comfortable, and cared for.
               </p>
               <div className="flex gap-4 items-center pt-4">
                 <div className="text-center px-6 py-2 border border-white/10 rounded-2xl">

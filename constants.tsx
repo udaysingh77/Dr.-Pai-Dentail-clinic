@@ -1,17 +1,17 @@
 
 import React from 'react';
-import { 
-  Stethoscope, 
-  Trash2, 
-  Smile, 
-  Sparkles, 
-  Zap, 
-  Activity, 
-  UserRound, 
-  ShieldCheck, 
-  HeartHandshake, 
-  Clock, 
-  MapPin 
+import {
+  Stethoscope,
+  Trash2,
+  Smile,
+  Sparkles,
+  Zap,
+  Activity,
+  UserRound,
+  ShieldCheck,
+  HeartHandshake,
+  Clock,
+  MapPin
 } from 'lucide-react';
 import { Service, Testimonial, FAQItem, GalleryImage } from './types';
 
@@ -64,7 +64,7 @@ export const TESTIMONIALS: Testimonial[] = [
   {
     id: '1',
     name: 'Rahul Sharma',
-    quote: 'Professional, warm staff and Dr. Pai is extremely patient. She explains everything so clearly!',
+    quote: 'Professional, warm staff and Dr. Rai is extremely patient. She explains everything so clearly!',
     rating: 5
   },
   {
@@ -76,7 +76,7 @@ export const TESTIMONIALS: Testimonial[] = [
   {
     id: '3',
     name: 'Suresh Iyer',
-    quote: 'Our family dentist for decades. The trust we have in Dr. Pai is unmatched in Thane.',
+    quote: 'Our family dentist for decades. The trust we have in Dr. Rai is unmatched in Thane.',
     rating: 5
   }
 ];
