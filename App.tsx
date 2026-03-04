@@ -1,30 +1,25 @@
 
 import React, { useState, useEffect } from 'react';
-import { 
-  Menu, 
-  X, 
-  Phone, 
-  MessageCircle, 
-  ChevronRight, 
-  Star, 
-  MapPin, 
-  Clock, 
+import {
+  Menu,
+  X,
+  Phone,
+  MessageCircle,
+  ChevronRight,
+  Star,
+  MapPin,
+  Clock,
   Send,
   Stethoscope,
   Smile,
   ShieldCheck,
-  Zap,
-  Bot
+  Zap
 } from 'lucide-react';
 import { SERVICES, TESTIMONIALS, FAQS, GALLERY, ICON_MAP } from './constants';
-import { dentalAIService } from './services/geminiService';
 
 const App: React.FC = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [activeTab, setActiveTab] = useState('all');
-  const [aiQuery, setAiQuery] = useState('');
-  const [aiResponse, setAiResponse] = useState('');
-  const [isAiLoading, setIsAiLoading] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
@@ -35,19 +30,11 @@ const App: React.FC = () => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const handleAiAsk = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!aiQuery.trim()) return;
-    setIsAiLoading(true);
-    setAiResponse('');
-    const advice = await dentalAIService.getDentalAdvice(aiQuery);
-    setAiResponse(advice);
-    setIsAiLoading(false);
-  };
+
 
   const NavItem = ({ href, label, onClick }: { href: string; label: string; onClick?: () => void }) => (
-    <a 
-      href={href} 
+    <a
+      href={href}
       onClick={onClick}
       className="text-slate-600 hover:text-cyan-600 font-medium transition-colors duration-200"
     >
@@ -211,7 +198,7 @@ const App: React.FC = () => {
             <div className="absolute top-0 right-0 w-64 h-64 bg-cyan-500/10 filter blur-[80px]"></div>
             <div className="lg:w-1/3 relative">
               <div className="aspect-[3/4] rounded-3xl overflow-hidden border-4 border-white/10">
-                <img src="https://images.unsplash.com/photo-1559839734-2b71f1e5985b?q=80&w=600&auto=format&fit=crop" alt="Dr. Vasudha Pai Portrait" className="w-full h-full object-cover" />
+                <img src="https://unsplash.com/photos/medical-professional-bringing-her-hands-together-on-a-notebook-and-staring-ahead-of-herself-jnodpAk8H7c" alt="Dr. Vasudha Pai Portrait" className="w-full h-full object-cover" />
               </div>
             </div>
             <div className="lg:w-2/3 space-y-6">
@@ -315,52 +302,7 @@ const App: React.FC = () => {
         </div>
       </section>
 
-      {/* --- AI Dental Advisor --- */}
-      <section className="py-24 bg-white">
-        <div className="container mx-auto px-6">
-          <div className="max-w-4xl mx-auto bg-slate-50 rounded-[2.5rem] border border-slate-200 overflow-hidden shadow-sm">
-            <div className="bg-cyan-600 p-8 text-white flex items-center gap-4">
-              <div className="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center">
-                <Bot size={28} />
-              </div>
-              <div>
-                <h3 className="text-xl font-bold">Ask Dr. Pai's AI Advisor</h3>
-                <p className="text-cyan-100 text-sm">Instant answers to your dental queries</p>
-              </div>
-            </div>
-            <div className="p-8 space-y-6">
-              <form onSubmit={handleAiAsk} className="flex gap-4">
-                <input 
-                  type="text" 
-                  value={aiQuery}
-                  onChange={(e) => setAiQuery(e.target.value)}
-                  placeholder="e.g. What are the benefits of dental implants?" 
-                  className="flex-grow p-4 bg-white border border-slate-200 rounded-2xl focus:outline-none focus:ring-2 focus:ring-cyan-500 transition-all shadow-sm"
-                />
-                <button 
-                  disabled={isAiLoading}
-                  className="bg-cyan-600 text-white px-8 py-4 rounded-2xl font-bold hover:bg-cyan-700 disabled:opacity-50 transition-all flex items-center gap-2"
-                >
-                  {isAiLoading ? 'Thinking...' : <Send size={20} />}
-                </button>
-              </form>
-              {aiResponse && (
-                <div className="bg-white p-6 rounded-2xl border border-cyan-100 animate-fade-in-up">
-                  <div className="flex gap-3 items-start mb-4">
-                    <div className="w-8 h-8 bg-cyan-50 rounded-lg flex items-center justify-center text-cyan-600 flex-shrink-0">
-                      <Bot size={18} />
-                    </div>
-                    <div className="prose prose-slate text-slate-700 leading-relaxed whitespace-pre-wrap">
-                      {aiResponse}
-                    </div>
-                  </div>
-                  <p className="text-[10px] text-slate-400 mt-4 italic">Note: This is an AI tool. Please visit our clinic for a professional diagnosis.</p>
-                </div>
-              )}
-            </div>
-          </div>
-        </div>
-      </section>
+
 
       {/* --- FAQ --- */}
       <section className="py-24 bg-slate-50">
@@ -393,7 +335,7 @@ const App: React.FC = () => {
                 <h2 className="text-4xl font-serif text-slate-900">Get in Touch</h2>
                 <p className="text-lg text-slate-600">Have a question or ready to book? We’re here to help you achieve your perfect smile.</p>
               </div>
-              
+
               <div className="space-y-6">
                 <div className="flex gap-6 items-start">
                   <div className="w-12 h-12 bg-cyan-50 rounded-2xl flex items-center justify-center text-cyan-600 flex-shrink-0">
@@ -410,7 +352,7 @@ const App: React.FC = () => {
                   </div>
                   <div>
                     <h4 className="font-bold text-slate-900">Operating Hours</h4>
-                    <p className="text-slate-600">Mon - Sat: 10:00 AM - 1:00 PM | 5:00 PM - 9:00 PM<br/>Sunday: Emergency appointments only</p>
+                    <p className="text-slate-600">Mon - Sat: 10:00 AM - 1:00 PM | 5:00 PM - 9:00 PM<br />Sunday: Emergency appointments only</p>
                   </div>
                 </div>
                 <div className="flex gap-6 items-start">
@@ -428,12 +370,12 @@ const App: React.FC = () => {
                 <h4 className="font-bold mb-4">Location Map</h4>
                 {/* Simplified Google Map Placeholder */}
                 <div className="aspect-video bg-slate-200 rounded-2xl overflow-hidden grayscale hover:grayscale-0 transition-all duration-500">
-                  <iframe 
-                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3767.925203063548!2d72.97341031490212!3d19.198334487018317!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3be7b93df2074f3d%3A0x6335348825f82245!2sPratap%20Cinema!5e0!3m2!1sen!2sin!4v1620000000000!5m2!1sen!2sin" 
-                    width="100%" 
-                    height="100%" 
-                    style={{ border: 0 }} 
-                    allowFullScreen={true} 
+                  <iframe
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3767.925203063548!2d72.97341031490212!3d19.198334487018317!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3be7b93df2074f3d%3A0x6335348825f82245!2sPratap%20Cinema!5e0!3m2!1sen!2sin!4v1620000000000!5m2!1sen!2sin"
+                    width="100%"
+                    height="100%"
+                    style={{ border: 0 }}
+                    allowFullScreen={true}
                     loading="lazy"
                   ></iframe>
                 </div>
@@ -490,7 +432,7 @@ const App: React.FC = () => {
                 Premium, family-oriented dental care in the heart of Thane. We help you smile with confidence.
               </p>
             </div>
-            
+
             <div>
               <h4 className="text-lg font-bold mb-6">Quick Links</h4>
               <ul className="space-y-4 text-slate-400">
@@ -520,7 +462,7 @@ const App: React.FC = () => {
               </div>
             </div>
           </div>
-          
+
           <div className="border-t border-white/5 pt-12 flex flex-col md:flex-row justify-between items-center gap-6 text-slate-500 text-sm">
             <p>© {new Date().getFullYear()} Dr. Pai’s Dental Clinic. All Rights Reserved.</p>
             <div className="flex gap-8">
@@ -533,15 +475,15 @@ const App: React.FC = () => {
 
       {/* --- Floating Action Buttons --- */}
       <div className="fixed bottom-6 right-6 z-40 flex flex-col gap-3">
-        <a 
-          href="https://wa.me/919876543210" 
-          target="_blank" 
+        <a
+          href="https://wa.me/919876543210"
+          target="_blank"
           rel="noopener noreferrer"
           className="bg-green-500 text-white p-4 rounded-full shadow-2xl hover:scale-110 transition-transform flex items-center justify-center"
         >
           <MessageCircle size={28} />
         </a>
-        <a 
+        <a
           href="tel:+919876543210"
           className="bg-cyan-600 text-white p-4 rounded-full shadow-2xl hover:scale-110 transition-transform flex items-center justify-center md:hidden"
         >
