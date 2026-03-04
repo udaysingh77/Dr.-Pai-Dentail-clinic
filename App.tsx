@@ -53,7 +53,7 @@ const App: React.FC = () => {
               <Smile size={24} />
             </div>
             <div>
-              <h1 className="text-xl font-bold tracking-tight text-slate-800 leading-none">DR. PAI’S</h1>
+              <h1 className="text-xl font-bold tracking-tight text-slate-800 leading-none">DR. RAI’S</h1>
               <p className="text-[10px] tracking-[0.2em] text-cyan-700 font-bold uppercase">Dental Clinic</p>
             </div>
           </div>
@@ -148,7 +148,7 @@ const App: React.FC = () => {
             <div className="space-y-6">
               <h2 className="text-4xl font-serif text-slate-900">Expert Care with a Personal Touch</h2>
               <p className="text-lg text-slate-600 leading-relaxed">
-                At Dr. Pai’s Dental Clinic, we believe that dental visits shouldn’t be stressful. Led by Dr. Rekha Rai, our mission is to deliver gentle, modern dental care using the latest technology while maintaining a family-focused approach.
+                At Dr. Rai’s Dental Clinic, we believe that dental visits shouldn’t be stressful. Led by Dr. Rekha Rai, our mission is to deliver gentle, modern dental care using the latest technology while maintaining a family-focused approach.
               </p>
               <div className="grid grid-cols-2 gap-6 pt-4">
                 <div className="space-y-2">
@@ -427,7 +427,7 @@ const App: React.FC = () => {
                 <div className="w-10 h-10 bg-cyan-600 rounded-lg flex items-center justify-center text-white">
                   <Smile size={24} />
                 </div>
-                <h1 className="text-xl font-bold tracking-tight">DR. PAI’S</h1>
+                <h1 className="text-xl font-bold tracking-tight">DR. RAI’S</h1>
               </div>
               <p className="text-slate-400 leading-relaxed">
                 Premium, family-oriented dental care in the heart of Thane. We help you smile with confidence.
@@ -465,7 +465,7 @@ const App: React.FC = () => {
           </div>
 
           <div className="border-t border-white/5 pt-12 flex flex-col md:flex-row justify-between items-center gap-6 text-slate-500 text-sm">
-            <p>© {new Date().getFullYear()} Dr. Pai’s Dental Clinic. All Rights Reserved.</p>
+            <p>© {new Date().getFullYear()} Dr. Rai’s Dental Clinic. All Rights Reserved.</p>
             <div className="flex gap-8">
               <a href="#" className="hover:text-white transition-colors">Privacy Policy</a>
               <a href="#" className="hover:text-white transition-colors">Terms of Service</a>
